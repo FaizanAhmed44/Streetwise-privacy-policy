@@ -6,8 +6,6 @@
   <title>StreetWise — Privacy Policy</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <style>
-
-    /* ── TOKENS ───────────────────────────────────────────────────── */
     :root {
       --night:         #0B1120;
       --asphalt:       #1E293B;
@@ -16,602 +14,155 @@
       --amber-light:   #FEF9EC;
       --teal:          #0EA5E9;
       --teal-light:    #E0F2FE;
-      --red-light:     #FEF2F2;
-      --red:           #EF4444;
+      --green:         #22C55E;
+      --green-light:   #F0FDF4;
       --body-bg:       #F8FAFC;
       --card-bg:       #FFFFFF;
       --text-primary:  #0F172A;
       --text-secondary:#475569;
       --text-muted:    #94A3B8;
       --border:        #E2E8F0;
-      --border-strong: #CBD5E1;
       --radius:        10px;
       --radius-sm:     6px;
     }
-
-    /* ── RESET ────────────────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--body-bg);
-      color: var(--text-primary);
-      line-height: 1.75;
-      font-size: 15px;
-    }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--body-bg); color: var(--text-primary); line-height: 1.75; font-size: 15px; }
     a { color: var(--teal); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* ── HEADER ───────────────────────────────────────────────────── */
-    .site-header {
-      background: var(--night);
-      position: relative;
-      overflow: hidden;
-      padding: 56px 24px 52px;
-      text-align: center;
-    }
-
-    .site-header::before {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 50%;
-      transform: translateX(-50%);
-      width: 6px; height: 100%;
-      background: repeating-linear-gradient(
-        to bottom,
-        var(--amber) 0px,
-        var(--amber) 22px,
-        transparent 22px,
-        transparent 40px
-      );
-      opacity: 0.25;
-    }
-
-    .site-header::after {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background:
-        repeating-linear-gradient(
-          to bottom,
-          var(--amber) 0px, var(--amber) 14px,
-          transparent 14px, transparent 32px
-        ) left 10% top / 3px 100% no-repeat,
-        repeating-linear-gradient(
-          to bottom,
-          var(--amber) 0px, var(--amber) 14px,
-          transparent 14px, transparent 32px
-        ) right 10% top / 3px 100% no-repeat;
-      opacity: 0.10;
-      pointer-events: none;
-    }
-
+    /* HEADER */
+    .site-header { background: var(--night); position: relative; overflow: hidden; padding: 56px 24px 52px; text-align: center; }
+    .site-header::before { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 6px; height: 100%; background: repeating-linear-gradient(to bottom, var(--amber) 0px, var(--amber) 22px, transparent 22px, transparent 40px); opacity: 0.25; }
+    .site-header::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: repeating-linear-gradient(to bottom, var(--amber) 0px, var(--amber) 14px, transparent 14px, transparent 32px) left 10% top / 3px 100% no-repeat, repeating-linear-gradient(to bottom, var(--amber) 0px, var(--amber) 14px, transparent 14px, transparent 32px) right 10% top / 3px 100% no-repeat; opacity: 0.10; pointer-events: none; }
     .header-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
-
-    .logo-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(245,158,11,0.12);
-      border: 1px solid rgba(245,158,11,0.30);
-      border-radius: 999px;
-      padding: 5px 14px;
-      margin-bottom: 20px;
-    }
-
+    .logo-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.30); border-radius: 999px; padding: 5px 14px; margin-bottom: 20px; }
     .logo-badge svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .logo-badge span { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+    .site-header h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; color: #fff; line-height: 1.1; margin-bottom: 12px; }
+    .site-header h1 em { font-style: normal; color: var(--amber); }
+    .header-meta { font-size: 13px; color: var(--text-muted); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-top: 16px; }
 
-    .logo-badge span {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--amber);
-    }
+    /* LAYOUT */
+    .page-wrap { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
 
-    .site-header h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 800;
-      color: #FFFFFF;
-      line-height: 1.1;
-      margin-bottom: 12px;
-    }
+    /* INTRO */
+    .intro-card { background: var(--night); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 36px; position: relative; overflow: hidden; }
+    .intro-card::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 4px; background: var(--amber); border-radius: 4px 0 0 4px; }
+    .intro-card p { color: #CBD5E1; font-size: 14px; line-height: 1.7; }
+    .intro-card strong { color: #fff; }
+    .trust-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .trust-pill { display: inline-flex; align-items: center; gap: 5px; background: rgba(245,158,11,0.10); border: 1px solid rgba(245,158,11,0.25); border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 500; color: var(--amber); }
 
-    .site-header h1 em {
-      font-style: normal;
-      color: var(--amber);
-    }
+    /* TOC */
+    .toc { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 36px; }
+    .toc-title { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+    .toc-list { list-style: none; padding: 0; columns: 2; column-gap: 24px; }
+    .toc-list li { break-inside: avoid; padding: 4px 0; border-bottom: 1px solid var(--border); }
+    .toc-list li:last-child { border-bottom: none; }
+    .toc-list a { font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 7px; }
+    .toc-list a:hover { color: var(--teal); text-decoration: none; }
+    .toc-num { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; background: var(--body-bg); border-radius: 50%; font-size: 10px; font-weight: 700; color: var(--amber); flex-shrink: 0; }
 
-    .header-meta {
-      font-size: 13px;
-      color: var(--text-muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px 18px;
-      margin-top: 16px;
-    }
-
-    .header-meta span {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    /* ── LAYOUT ───────────────────────────────────────────────────── */
-    .page-wrap {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 48px 24px 80px;
-    }
-
-    /* ── SECTION CONTAINERS ───────────────────────────────────────── */
-    .policy-section {
-      margin-bottom: 48px;
-    }
-
-    .policy-section + .policy-section {
-      padding-top: 48px;
-      border-top: 2px dashed var(--border);
-    }
-
-    /* ── SECTION HEADINGS ─────────────────────────────────────────── */
-    .section-label {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .waypoint {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      background: var(--amber);
-      color: var(--night);
-      font-size: 12px;
-      font-weight: 700;
-      flex-shrink: 0;
-      font-family: 'Syne', sans-serif;
-    }
-
-    .section-label h2 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.2;
-    }
-
-    /* ── BODY TEXT ────────────────────────────────────────────────── */
-    .policy-section p {
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-    }
-
+    /* SECTIONS */
+    .policy-section { margin-bottom: 44px; }
+    .policy-section + .policy-section { padding-top: 44px; border-top: 2px dashed var(--border); }
+    .section-label { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .waypoint { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--amber); color: var(--night); font-size: 12px; font-weight: 700; flex-shrink: 0; font-family: 'Syne', sans-serif; }
+    .section-label h2 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
+    .policy-section p { color: var(--text-secondary); margin-bottom: 10px; font-size: 14px; }
     .policy-section p:last-child { margin-bottom: 0; }
+    .sub-heading { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 18px 0 8px; }
 
-    /* ── INTRO CARD ───────────────────────────────────────────────── */
-    .intro-card {
-      background: var(--night);
-      border-radius: var(--radius);
-      padding: 28px 28px 24px;
-      margin-bottom: 40px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .intro-card::before {
-      content: '';
-      position: absolute;
-      top: 0; bottom: 0; left: 0;
-      width: 4px;
-      background: var(--amber);
-      border-radius: 4px 0 0 4px;
-    }
-
-    .intro-card p {
-      color: #CBD5E1;
-      margin-bottom: 8px;
-      font-size: 14px;
-    }
-
-    .intro-card strong { color: #FFFFFF; }
-
-    .trust-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .trust-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(245,158,11,0.10);
-      border: 1px solid rgba(245,158,11,0.25);
-      border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--amber);
-    }
-
-    /* ── DATA CARDS ───────────────────────────────────────────────── */
-    .data-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
-    }
-
-    .data-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 18px 14px;
-    }
-
-    .data-card-icon {
-      width: 34px; height: 34px;
-      border-radius: var(--radius-sm);
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 10px;
-      font-size: 17px;
-    }
-
-    .icon-amber   { background: var(--amber-light); }
-    .icon-teal    { background: var(--teal-light); }
-    .icon-slate   { background: #F1F5F9; }
-    .icon-red     { background: var(--red-light); }
-    .icon-purple  { background: #F5F3FF; }
-    .icon-green   { background: #F0FDF4; }
-
-    .data-card h3 {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-      letter-spacing: 0.01em;
-    }
-
-    .data-card ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    .data-card li {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      padding: 3px 0;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: flex-start;
-      gap: 6px;
-    }
-
+    /* DATA GRID */
+    .data-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; margin-top: 14px; }
+    .data-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .data-card-icon { width: 32px; height: 32px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; margin-bottom: 10px; font-size: 16px; }
+    .icon-amber  { background: var(--amber-light); }
+    .icon-teal   { background: var(--teal-light); }
+    .icon-slate  { background: #F1F5F9; }
+    .icon-red    { background: #FEF2F2; }
+    .icon-purple { background: #F5F3FF; }
+    .icon-green  { background: var(--green-light); }
+    .data-card h3 { font-size: 12.5px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+    .data-card ul { list-style: none; padding: 0; }
+    .data-card li { font-size: 12px; color: var(--text-secondary); padding: 3px 0; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 5px; }
     .data-card li:last-child { border-bottom: none; }
+    .data-card li::before { content: '-'; color: var(--text-muted); flex-shrink: 0; }
 
-    .data-card li::before {
-      content: '-';
-      color: var(--text-muted);
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
+    /* LEGAL BASIS GRID */
+    .basis-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-top: 14px; }
+    .basis-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+    .basis-card .basis-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--amber-dim); margin-bottom: 5px; }
+    .basis-card p { font-size: 12.5px; color: var(--text-secondary); margin: 0; }
 
-    /* ── CALLOUTS ─────────────────────────────────────────────────── */
-    .callout {
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      margin: 16px 0;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      font-size: 14px;
-    }
-
-    .callout-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
-
+    /* CALLOUTS */
+    .callout { border-radius: var(--radius); padding: 14px 16px; margin: 14px 0; display: flex; gap: 12px; align-items: flex-start; font-size: 13.5px; }
+    .callout-icon { font-size: 17px; flex-shrink: 0; margin-top: 1px; }
     .callout p { margin: 0; line-height: 1.6; }
+    .callout-amber { background: var(--amber-light); border-left: 3px solid var(--amber); color: #92400E; }
+    .callout-teal  { background: var(--teal-light);  border-left: 3px solid var(--teal);  color: #075985; }
+    .callout-green { background: var(--green-light); border-left: 3px solid var(--green); color: #166534; }
 
-    .callout-amber {
-      background: var(--amber-light);
-      border-left: 3px solid var(--amber);
-      color: #92400E;
-    }
+    /* BULLET & CHECK LISTS */
+    .bullet-list, .check-list { list-style: none; padding: 0; margin: 10px 0; display: flex; flex-direction: column; gap: 6px; }
+    .bullet-list li, .check-list li { font-size: 13.5px; color: var(--text-secondary); padding: 10px 14px; background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-sm); display: flex; align-items: flex-start; gap: 10px; }
+    .bullet-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); flex-shrink: 0; margin-top: 7px; }
+    .check-list li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; font-size: 12px; margin-top: 2px; }
 
-    .callout-teal {
-      background: var(--teal-light);
-      border-left: 3px solid var(--teal);
-      color: #075985;
-    }
-
-    .callout-red {
-      background: var(--red-light);
-      border-left: 3px solid var(--red);
-      color: #991B1B;
-    }
-
-    .callout-green {
-      background: #F0FDF4;
-      border-left: 3px solid #22C55E;
-      color: #166534;
-    }
-
-    /* ── PURPOSE TABLE ────────────────────────────────────────────── */
-    .purpose-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 16px;
-      font-size: 13.5px;
-      background: var(--card-bg);
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .purpose-table th {
-      background: var(--asphalt);
-      color: #CBD5E1;
-      padding: 10px 16px;
-      text-align: left;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-    }
-
-    .purpose-table td {
-      padding: 11px 16px;
-      border-bottom: 1px solid var(--border);
-      color: var(--text-secondary);
-      vertical-align: top;
-    }
-
+    /* PURPOSE TABLE */
+    .purpose-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13px; background: var(--card-bg); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+    .purpose-table th { background: var(--asphalt); color: #CBD5E1; padding: 9px 14px; text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
+    .purpose-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; }
     .purpose-table tr:last-child td { border-bottom: none; }
     .purpose-table tr:hover td { background: #F8FAFC; }
+    .purpose-table td:first-child { font-weight: 600; color: var(--text-primary); }
 
-    .purpose-table td:first-child {
-      font-weight: 600;
-      color: var(--text-primary);
-    }
+    /* PARTNERS */
+    .partner-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .partner-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; display: flex; gap: 12px; align-items: flex-start; }
+    .partner-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex-shrink: 0; margin-top: 7px; }
+    .partner-info h4 { font-size: 13px; font-weight: 700; color: var(--text-primary); margin-bottom: 2px; }
+    .partner-info p { font-size: 12.5px; color: var(--text-secondary); margin: 0; }
 
-    /* ── PERMISSION LIST ──────────────────────────────────────────── */
-    .perm-list { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+    /* RETENTION */
+    .retention-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .retention-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+    .retention-card .rtype { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 3px; }
+    .retention-card .rval { font-size: 13px; font-weight: 600; color: var(--text-primary); }
 
-    .perm-item {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 0 14px;
-    }
+    /* PERMISSIONS */
+    .perm-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .perm-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; display: grid; grid-template-columns: auto 1fr; gap: 0 12px; }
+    .perm-badge { grid-row: 1 / 3; background: var(--asphalt); color: var(--amber); font-size: 10px; font-weight: 700; letter-spacing: 0.03em; border-radius: var(--radius-sm); padding: 4px 7px; white-space: nowrap; align-self: flex-start; margin-top: 2px; }
+    .perm-name { font-weight: 600; font-size: 13px; color: var(--text-primary); margin-bottom: 2px; }
+    .perm-why { font-size: 12px; color: var(--text-secondary); }
 
-    .perm-badge {
-      grid-row: 1 / 3;
-      background: var(--asphalt);
-      color: var(--amber);
-      font-size: 10px;
-      font-weight: 700;
-      font-family: 'Syne', monospace;
-      letter-spacing: 0.03em;
-      border-radius: var(--radius-sm);
-      padding: 5px 8px;
-      white-space: nowrap;
-      align-self: flex-start;
-      margin-top: 2px;
-    }
+    /* CONTACT */
+    .contact-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; max-width: 400px; margin-top: 14px; display: flex; gap: 14px; align-items: flex-start; }
+    .contact-card .cc-icon { font-size: 24px; flex-shrink: 0; }
+    .contact-card h3 { font-size: 13.5px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+    .contact-card ul { list-style: none; padding: 0; }
+    .contact-card li { font-size: 13px; color: var(--text-secondary); padding: 2px 0; }
 
-    .perm-name {
-      font-weight: 600;
-      font-size: 13px;
-      color: var(--text-primary);
-      margin-bottom: 2px;
-    }
-
-    .perm-why {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-    }
-
-    /* ── SHARING LIST ─────────────────────────────────────────────── */
-    .partner-list { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
-
-    .partner-item {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .partner-dot {
-      width: 10px; height: 10px;
-      border-radius: 50%;
-      background: var(--amber);
-      flex-shrink: 0;
-      margin-top: 6px;
-    }
-
-    .partner-info h4 {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 3px;
-    }
-
-    .partner-info p {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin: 0;
-    }
-
-    /* ── RIGHTS LIST ──────────────────────────────────────────────── */
-    .rights-list {
-      list-style: none;
-      padding: 0;
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .rights-list li {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      font-size: 14px;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .rights-list li::before {
-      content: 'v';
-      font-family: 'Syne', sans-serif;
-      color: #22C55E;
-      font-weight: 700;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    /* ── RETENTION GRID ───────────────────────────────────────────── */
-    .retention-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .retention-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-    }
-
-    .retention-card .rtype {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .retention-card .rval {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    /* ── PLACEHOLDER FIELDS ───────────────────────────────────────── */
-    .placeholder {
-      background: #FFFBEB;
-      border: 1.5px dashed var(--amber-dim);
-      border-radius: 4px;
-      padding: 0 5px;
-      color: #B45309;
-      font-weight: 600;
-      font-style: italic;
-      font-size: 0.95em;
-    }
-
-    /* ── TOC ──────────────────────────────────────────────────────── */
-    .toc {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      margin-bottom: 40px;
-    }
-
-    .toc-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-
-    .toc-list {
-      list-style: none;
-      padding: 0;
-      columns: 2;
-      column-gap: 24px;
-    }
-
-    .toc-list li {
-      break-inside: avoid;
-      padding: 4px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .toc-list li:last-child { border-bottom: none; }
-
-    .toc-list a {
-      font-size: 13px;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .toc-list a:hover { color: var(--teal); text-decoration: none; }
-
-    .toc-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 20px; height: 20px;
-      background: var(--body-bg);
-      border-radius: 50%;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--amber);
-      flex-shrink: 0;
-    }
-
-    /* ── FOOTER ───────────────────────────────────────────────────── */
-    .site-footer {
-      background: var(--night);
-      color: var(--text-muted);
-      text-align: center;
-      padding: 32px 24px;
-      font-size: 13px;
-    }
-
+    /* FOOTER */
+    .site-footer { background: var(--night); color: var(--text-muted); text-align: center; padding: 28px 24px; font-size: 13px; }
     .site-footer a { color: var(--amber); }
     .site-footer p + p { margin-top: 6px; }
 
-    /* ── MOBILE ───────────────────────────────────────────────────── */
     @media (max-width: 600px) {
       .site-header { padding: 40px 16px 36px; }
-      .page-wrap { padding: 32px 16px 60px; }
-      .data-grid { grid-template-columns: 1fr; }
+      .page-wrap { padding: 28px 16px 56px; }
+      .data-grid, .basis-grid { grid-template-columns: 1fr; }
       .toc-list { columns: 1; }
       .retention-grid { grid-template-columns: 1fr; }
       .purpose-table { font-size: 12px; }
       .site-header::after { display: none; }
     }
-
   </style>
 </head>
 <body>
 
-<!-- HEADER -->
 <header class="site-header">
   <div class="header-inner">
     <div class="logo-badge">
@@ -623,77 +174,59 @@
     </div>
     <h1>Privacy <em>Policy</em></h1>
     <div class="header-meta">
-      <span>
-        Effective: <span >June 10, 2026</span>
-      </span>      
-      <span><span >Pakistan</span></span>
+      <span>Effective: June 10, 2026</span>
+      <span>Pakistan</span>
     </div>
   </div>
 </header>
 
-<!-- MAIN -->
 <main class="page-wrap">
 
-  <!-- INTRO -->
   <div class="intro-card">
-    <p>
-      <strong>StreetWise</strong> is a location-based community and driving rewards app. We are committed to being transparent about how we collect, use, and protect your data. This policy explains what information we gather, why we gather it, and the rights you have over it.
-    </p>
-    <p>By using StreetWise, you agree to the practices described in this Privacy Policy. If you do not agree, please discontinue use of the app.</p>
+    <p><strong>StreetWise</strong> is a location-based community and driving rewards app. We collect only what's needed to run the service, never sell your data, and give you full control over what you share. This policy explains what we collect, why, and your rights.</p>
     <div class="trust-pills">
       <span class="trust-pill">&#10003; No ads or ad networks</span>
       <span class="trust-pill">&#10003; No analytics SDKs</span>
-      <span class="trust-pill">&#10003; No data sold to third parties</span>
-      <span class="trust-pill">&#10003; No background location tracking</span>
+      <span class="trust-pill">&#10003; No data sold</span>
+      <span class="trust-pill">&#10003; No background location</span>
       <span class="trust-pill">&#10003; GDPR-compliant infrastructure</span>
     </div>
   </div>
 
-  <!-- TOC -->
   <div class="toc">
     <div class="toc-title">Contents</div>
     <ol class="toc-list">
-      <li><a href="#s1"><span class="toc-num">1</span> Information We Collect</a></li>
-      <li><a href="#s2"><span class="toc-num">2</span> How We Use Your Data</a></li>
-      <li><a href="#s3"><span class="toc-num">3</span> Location Data</a></li>
-      <li><a href="#s4"><span class="toc-num">4</span> How We Share Your Data</a></li>
-      <li><a href="#s5"><span class="toc-num">5</span> Data Retention</a></li>
-      <li><a href="#s6"><span class="toc-num">6</span> Your Rights &amp; Choices</a></li>
-      <li><a href="#s7"><span class="toc-num">7</span> App Permissions</a></li>
-      <li><a href="#s8"><span class="toc-num">8</span> Children&#x2019;s Privacy</a></li>
-      <li><a href="#s9"><span class="toc-num">9</span> Data Security</a></li>
-      <li><a href="#s10"><span class="toc-num">10</span> Changes to This Policy</a></li>
-      <li><a href="#s11"><span class="toc-num">11</span> Contact Us</a></li>
+      <li><a href="#s1"><span class="toc-num">1</span> Data We Collect</a></li>
+      <li><a href="#s2"><span class="toc-num">2</span> Legal Basis</a></li>
+      <li><a href="#s3"><span class="toc-num">3</span> How We Use It</a></li>
+      <li><a href="#s4"><span class="toc-num">4</span> Location Data</a></li>
+      <li><a href="#s5"><span class="toc-num">5</span> Sharing Your Data</a></li>
+      <li><a href="#s6"><span class="toc-num">6</span> Data Storage</a></li>
+      <li><a href="#s7"><span class="toc-num">7</span> Data Retention</a></li>
+      <li><a href="#s8"><span class="toc-num">8</span> Your Rights</a></li>
+      <li><a href="#s9"><span class="toc-num">9</span> App Permissions</a></li>
+      <li><a href="#s10"><span class="toc-num">10</span> Children's Privacy</a></li>
+      <li><a href="#s11"><span class="toc-num">11</span> Data Security</a></li>
+      <li><a href="#s12"><span class="toc-num">12</span> Policy Updates</a></li>
+      <li><a href="#s13"><span class="toc-num">13</span> Contact Us</a></li>
     </ol>
   </div>
 
-  <!-- SECTION 1 -->
+  <!-- 1. DATA WE COLLECT -->
   <section class="policy-section" id="s1">
-    <div class="section-label">
-      <span class="waypoint">1</span>
-      <h2>Information We Collect</h2>
-    </div>
-    <p>We collect only the data necessary to operate StreetWise. We do not collect device identifiers (IMEI, advertising ID), use cookies or tracking pixels, or send crash logs to any third-party analytics service.</p>
+    <div class="section-label"><span class="waypoint">1</span><h2>Data We Collect</h2></div>
+    <p>We collect only what's necessary to operate StreetWise. No device identifiers, no advertising IDs, no third-party crash logs.</p>
 
+    <p class="sub-heading">Provided by you</p>
     <div class="data-grid">
       <div class="data-card">
         <div class="data-card-icon icon-amber">&#128100;</div>
-        <h3>Account &amp; Identity</h3>
+        <h3>Account</h3>
         <ul>
           <li>Email address</li>
           <li>Display name / username</li>
           <li>Profile avatar (optional)</li>
-          <li>User ID (UUID, never publicly exposed)</li>
-        </ul>
-      </div>
-      <div class="data-card">
-        <div class="data-card-icon icon-teal">&#128205;</div>
-        <h3>Location Data</h3>
-        <ul>
-          <li>Precise GPS (foreground only)</li>
-          <li>Map centre coordinates</li>
-          <li>Route points (lat, lon, speed, timestamp)</li>
-          <li>Distance calculated from routes</li>
+          <li>User ID (UUID, never public)</li>
         </ul>
       </div>
       <div class="data-card">
@@ -701,20 +234,8 @@
         <h3>Community Posts</h3>
         <ul>
           <li>Title, description, category, tags</li>
-          <li>Geo-coordinates (user-chosen)</li>
+          <li>Location coordinates (user-chosen)</li>
           <li>Up to 3 photos per post</li>
-          <li>Timestamp &amp; author ID</li>
-        </ul>
-      </div>
-      <div class="data-card">
-        <div class="data-card-icon icon-red">&#128663;</div>
-        <h3>Drive Session Data</h3>
-        <ul>
-          <li>Route points per session</li>
-          <li>Total distance (meters)</li>
-          <li>Duration &amp; average speed</li>
-          <li>Start/end timestamps</li>
-          <li>Session status</li>
         </ul>
       </div>
       <div class="data-card">
@@ -723,282 +244,240 @@
         <ul>
           <li>STW token balance</li>
           <li>Cashback balance</li>
-          <li>Transaction history (session ID, tokens, timestamp)</li>
+          <li>Transaction history</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="sub-heading">Collected automatically</p>
+    <div class="data-grid">
+      <div class="data-card">
+        <div class="data-card-icon icon-teal">&#128205;</div>
+        <h3>Location</h3>
+        <ul>
+          <li>GPS coordinates (foreground only)</li>
+          <li>Route points: lat, lon, speed, time</li>
+          <li>Distance calculated from routes</li>
+        </ul>
+      </div>
+      <div class="data-card">
+        <div class="data-card-icon icon-red">&#128663;</div>
+        <h3>Drive Sessions</h3>
+        <ul>
+          <li>Distance, duration, average speed</li>
+          <li>Start/end timestamps</li>
+          <li>Session status</li>
         </ul>
       </div>
       <div class="data-card">
         <div class="data-card-icon icon-green">&#9881;</div>
-        <h3>Technical Data</h3>
+        <h3>Technical</h3>
         <ul>
           <li>API request metadata</li>
           <li>Network connectivity status</li>
-          <li>No crash logs sent to third parties</li>
-          <li>No device identifiers collected</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 2 -->
+  <!-- 2. LEGAL BASIS -->
   <section class="policy-section" id="s2">
-    <div class="section-label">
-      <span class="waypoint">2</span>
-      <h2>How We Use Your Data</h2>
+    <div class="section-label"><span class="waypoint">2</span><h2>Legal Basis for Processing</h2></div>
+    <p>We process your data only where we have a valid legal basis under Pakistan's PDPB and applicable law.</p>
+    <div class="basis-grid">
+      <div class="basis-card">
+        <div class="basis-label">Consent</div>
+        <p>You grant permission when you accept this policy and enable device permissions.</p>
+      </div>
+      <div class="basis-card">
+        <div class="basis-label">Contractual Necessity</div>
+        <p>Processing your account, drives, and rewards is required to deliver the service.</p>
+      </div>
+      <div class="basis-card">
+        <div class="basis-label">Legitimate Interests</div>
+        <p>Maintaining reward integrity and preventing misuse of the platform.</p>
+      </div>
+      <div class="basis-card">
+        <div class="basis-label">Legal Obligations</div>
+        <p>Retaining anonymized transaction records for financial audit compliance.</p>
+      </div>
     </div>
-    <p>Your data is used exclusively to power the features you use inside StreetWise. We do not use your data for advertising profiling, cross-app tracking, or any purpose not listed below.</p>
+  </section>
+
+  <!-- 3. HOW WE USE IT -->
+  <section class="policy-section" id="s3">
+    <div class="section-label"><span class="waypoint">3</span><h2>How We Use Your Data</h2></div>
+    <p>Your data is used only to power features inside StreetWise — never for advertising, profiling, or cross-app tracking.</p>
     <table class="purpose-table">
-      <thead>
-        <tr><th>Purpose</th><th>Data Used</th></tr>
-      </thead>
+      <thead><tr><th>Purpose</th><th>Data Used</th></tr></thead>
       <tbody>
-        <tr><td>Authentication &amp; account management</td><td>Email address, User ID</td></tr>
-        <tr><td>Displaying the map and nearby community posts</td><td>GPS location, community post data</td></tr>
-        <tr><td>Tracking drives and calculating rewards</td><td>Route points, distance, session duration</td></tr>
-        <tr><td>Showing your profile, stats, and history</td><td>Email, display name, session history, wallet</td></tr>
-        <tr><td>Uploading and displaying post photos</td><td>User-uploaded images (Supabase Storage)</td></tr>
+        <tr><td>Authentication &amp; account management</td><td>Email, User ID</td></tr>
+        <tr><td>Map display and nearby posts</td><td>GPS location, post data</td></tr>
+        <tr><td>Drive tracking and reward calculation</td><td>Route points, distance, duration</td></tr>
+        <tr><td>Profile, stats, and history</td><td>Display name, sessions, wallet</td></tr>
+        <tr><td>Post photo upload and display</td><td>User-uploaded images</td></tr>
         <tr><td>Real-time community updates</td><td>Post data via Supabase Realtime</td></tr>
-        <tr><td>Awarding and recording STW token transactions</td><td>Session data, wallet records</td></tr>
+        <tr><td>STW token transactions</td><td>Session data, wallet records</td></tr>
       </tbody>
     </table>
   </section>
 
-  <!-- SECTION 3 -->
-  <section class="policy-section" id="s3">
-    <div class="section-label">
-      <span class="waypoint">3</span>
-      <h2>Location Data</h2>
-    </div>
-    <p>Location is core to what makes StreetWise work. We are committed to collecting it responsibly, with strict limits on when and how it is used.</p>
-
+  <!-- 4. LOCATION DATA -->
+  <section class="policy-section" id="s4">
+    <div class="section-label"><span class="waypoint">4</span><h2>Location Data</h2></div>
     <div class="callout callout-teal">
       <span class="callout-icon">&#128205;</span>
-      <p><strong>Foreground only:</strong> StreetWise collects location data only while the app is open and actively in use &mdash; on the map screen or during an active drive session. <strong>We never collect location in the background</strong> when the app is closed or running behind other apps.</p>
+      <p><strong>Foreground only.</strong> Location is collected only while the app is open and in active use. We never collect location in the background.</p>
     </div>
-
-    <p>Specifically, your location is used to:</p>
-    <ul class="rights-list">
-      <li>Centre the map on your current position</li>
-      <li>Fetch community posts within a configurable radius around you</li>
-      <li>Record your driving route (latitude, longitude, speed, and timestamp per GPS tick) during active sessions</li>
-      <li>Calculate the distance driven, which determines your STW token rewards</li>
-    </ul>
-
-    <div class="callout callout-amber">
-      <span class="callout-icon">&#9888;</span>
-      <p><strong>Route data is stored per session.</strong> Each drive session&#x2019;s route points are saved to your account and linked to your User ID. This data is visible only to you in your session history and is used only for reward calculation. You may delete sessions at any time.</p>
-    </div>
-
-    <p>Map tile requests and routing are handled by OpenStreetMap and OSRM. Only anonymous coordinate pairs are transmitted &mdash; <strong>no account data or user identifiers are included in these requests.</strong></p>
+    <p>Location is used to centre the map, load nearby posts, record your drive route, and calculate STW token rewards. Route points are linked to your User ID and visible only to you. You may delete any session at any time.</p>
+    <p>Map tiles and routing use OpenStreetMap and OSRM. Only anonymous coordinate pairs are sent — no account data or User IDs are ever included.</p>
   </section>
 
-  <!-- SECTION 4 -->
-  <section class="policy-section" id="s4">
-    <div class="section-label">
-      <span class="waypoint">4</span>
-      <h2>How We Share Your Data</h2>
-    </div>
-    <p>We share your data only with the infrastructure and service partners necessary to run the app. We do not share data with advertisers, data brokers, or analytics companies.</p>
+  <!-- 5. SHARING -->
+  <section class="policy-section" id="s5">
+    <div class="section-label"><span class="waypoint">5</span><h2>Sharing Your Data</h2></div>
+    <p>We share data only with the partners needed to run the app. No advertisers, data brokers, or analytics companies.</p>
 
     <div class="partner-list">
       <div class="partner-item">
         <div class="partner-dot"></div>
         <div class="partner-info">
-          <h4>Supabase (AWS infrastructure)</h4>
-          <p>All backend data &mdash; authentication, database, file storage, and real-time messaging &mdash; is hosted on Supabase, which is GDPR-compliant and runs on Amazon Web Services. Supabase processes your data only as instructed by us to operate the app.</p>
+          <h4>Supabase (AWS)</h4>
+          <p>Hosts all backend data — auth, database, file storage, and real-time messaging. GDPR-compliant. Processes data only as instructed by us.</p>
         </div>
       </div>
       <div class="partner-item">
         <div class="partner-dot"></div>
         <div class="partner-info">
-          <h4>OpenStreetMap &amp; OSRM</h4>
-          <p>Map tiles and route calculations are handled by open-source servers. Only anonymous coordinate pairs are sent. No account data, User IDs, or personal information is included in these requests.</p>
-        </div>
-      </div>
-      <div class="partner-item">
-        <div class="partner-dot"></div>
-        <div class="partner-info">
-          <h4>Photon / Nominatim (Geocoding)</h4>
-          <p>Place-name lookups (converting coordinates to readable location names) are sent anonymously, with no user-identifying data attached.</p>
+          <h4>OpenStreetMap, OSRM &amp; Nominatim</h4>
+          <p>Map tiles, routing, and geocoding. Only anonymous coordinate pairs are sent — no personal data attached.</p>
         </div>
       </div>
     </div>
+
+    <p style="margin-top:12px;">We may also disclose data if required by Pakistani law or government authorities, or to protect user safety. If StreetWise is acquired or restructured, you will be notified before your data moves to a new privacy policy.</p>
 
     <div class="callout callout-teal">
       <span class="callout-icon">&#128274;</span>
-      <p><strong>No advertising networks. No analytics SDKs (e.g. Firebase Analytics, Mixpanel). No data is ever sold to third parties.</strong> We do not transfer data to any third party for their independent marketing or commercial use.</p>
-    </div>
-
-    <p>We may disclose your information if required by law or in the good-faith belief that such action is necessary to comply with legal obligations or protect the safety of our users or the public.</p>
-  </section>
-
-  <!-- SECTION 5 -->
-  <section class="policy-section" id="s5">
-    <div class="section-label">
-      <span class="waypoint">5</span>
-      <h2>Data Retention</h2>
-    </div>
-    <p>We retain your data only for as long as needed for the purpose it was collected, or as required for legal and audit obligations.</p>
-
-    <div class="retention-grid">
-      <div class="retention-card">
-        <div class="rtype">Account Data</div>
-        <div class="rval">Retained until you delete your account</div>
-      </div>
-      <div class="retention-card">
-        <div class="rtype">Drive Sessions</div>
-        <div class="rval">Retained until deleted by you</div>
-      </div>
-      <div class="retention-card">
-        <div class="rtype">Community Posts</div>
-        <div class="rval">Retained until deleted by you</div>
-      </div>
-      <div class="retention-card">
-        <div class="rtype">Post Images</div>
-        <div class="rval">Deleted from storage when post is deleted</div>
-      </div>
-      <div class="retention-card">
-        <div class="rtype">Wallet Transactions</div>
-        <div class="rval">Retained (anonymized) for audit purposes even after account deletion</div>
-      </div>
-      <div class="retention-card">
-        <div class="rtype">Profile Avatar</div>
-        <div class="rval">Deleted from Supabase Storage on account deletion</div>
-      </div>
-    </div>
-
-    <div class="callout callout-amber">
-      <span class="callout-icon">&#128161;</span>
-      <p><strong>Note on wallet transactions:</strong> Transaction records (tokens earned, session IDs, timestamps) may be retained in anonymized form after account deletion to maintain financial audit trails and reward integrity. This data will not be linked back to your identity after deletion.</p>
+      <p><strong>We never sell your data.</strong> No advertising networks. No analytics SDKs. All vendors sign strict data protection agreements.</p>
     </div>
   </section>
 
-  <!-- SECTION 6 -->
+  <!-- 6. STORAGE -->
   <section class="policy-section" id="s6">
-    <div class="section-label">
-      <span class="waypoint">6</span>
-      <h2>Your Rights &amp; Choices</h2>
-    </div>
-    <p>You have meaningful control over your data. Many of these actions can be performed directly within the app:</p>
-    <ul class="rights-list">
-      <li>View all your community posts, drive sessions, and wallet history at any time within the app</li>
-      <li>Edit your display name from the Profile screen</li>
-      <li>Delete any of your community posts from the Post Detail screen</li>
-      <li>Stop location collection at any time by closing the app or revoking the location permission in your device settings</li>
-      <li>Request a copy of all personal data we hold about you by contacting us</li>
-      <li>Request correction of inaccurate personal data by contacting us</li>
-      <li>Object to or restrict certain processing of your personal data</li>
-    </ul>
+    <div class="section-label"><span class="waypoint">6</span><h2>Data Storage</h2></div>
+    <p>Your data is stored on Supabase infrastructure running on AWS, with servers primarily in the USA. Cross-border transfers are covered by GDPR-standard contractual clauses with Supabase, encryption at rest and in transit (TLS), and access-controlled AWS data centers.</p>
+  </section>
 
+  <!-- 7. RETENTION -->
+  <section class="policy-section" id="s7">
+    <div class="section-label"><span class="waypoint">7</span><h2>Data Retention</h2></div>
+    <p>We keep data only as long as needed to provide the service or meet legal obligations. Once no longer required, data is deleted or anonymized.</p>
+    <div class="retention-grid">
+      <div class="retention-card"><div class="rtype">Account &amp; Profile</div><div class="rval">Until you delete your account</div></div>
+      <div class="retention-card"><div class="rtype">Drive Sessions</div><div class="rval">Until deleted by you</div></div>
+      <div class="retention-card"><div class="rtype">Community Posts &amp; Photos</div><div class="rval">Until deleted by you</div></div>
+      <div class="retention-card"><div class="rtype">Wallet Transactions</div><div class="rval">Anonymized, up to 5 years (audit)</div></div>
+    </div>
+    <div class="callout callout-amber" style="margin-top:14px;">
+      <span class="callout-icon">&#128161;</span>
+      <p>Wallet transaction records are retained in anonymized form after account deletion for financial audit purposes. They cannot be linked back to your identity.</p>
+    </div>
+  </section>
+
+  <!-- 8. YOUR RIGHTS -->
+  <section class="policy-section" id="s8">
+    <div class="section-label"><span class="waypoint">8</span><h2>Your Rights</h2></div>
+    <p>You can exercise these rights directly in the app or by contacting us. We respond within 30 days.</p>
+    <ul class="check-list">
+      <li><strong>Access</strong> — View your posts, sessions, and wallet history in-app anytime, or request a full data export.</li>
+      <li><strong>Correction</strong> — Edit your display name in-app, or contact us to fix other inaccurate data.</li>
+      <li><strong>Deletion</strong> — Delete your account in-app to permanently remove your profile, posts, and sessions.</li>
+      <li><strong>Restriction</strong> — Object to or limit certain processing of your data.</li>
+      <li><strong>Withdraw consent</strong> — Revoke location permission in your device settings at any time.</li>
+      <li><strong>Data portability</strong> — Request a copy of your data in a portable format.</li>
+    </ul>
     <div class="callout callout-green">
       <span class="callout-icon">&#128465;</span>
-      <p><strong>Account deletion:</strong> You can permanently delete your account and all associated data directly from within the app. Deleting your account removes your profile, community posts, drive sessions, and all other personal data from our systems. Note that anonymized wallet transaction records may be retained for audit purposes as described in Section 5.</p>
+      <p><strong>In-app account deletion</strong> is available in app settings. Deleting your account removes all associated personal data. Anonymized wallet records may be retained for audit purposes (see Section 7).</p>
     </div>
-
-    <p>If you are located in the European Economic Area (EEA) or another region with applicable privacy legislation, you may also have the right to lodge a complaint with your local data protection authority.</p>
   </section>
 
-  <!-- SECTION 7 -->
-  <section class="policy-section" id="s7">
-    <div class="section-label">
-      <span class="waypoint">7</span>
-      <h2>App Permissions</h2>
-    </div>
-    <p>StreetWise requests the following Android permissions. Each is used only for the purpose described and never to track you across other apps or for advertising.</p>
-
+  <!-- 9. PERMISSIONS -->
+  <section class="policy-section" id="s9">
+    <div class="section-label"><span class="waypoint">9</span><h2>App Permissions</h2></div>
+    <p>StreetWise requests only the Android permissions it needs. None are used for tracking across other apps.</p>
     <div class="perm-list">
       <div class="perm-item">
         <span class="perm-badge">LOCATION</span>
         <div class="perm-name">ACCESS_FINE_LOCATION</div>
-        <div class="perm-why">Precise GPS for centering the map, loading nearby community posts, and tracking your driving route during active sessions.</div>
+        <div class="perm-why">Precise GPS for the map, nearby posts, and drive route tracking.</div>
       </div>
       <div class="perm-item">
         <span class="perm-badge">LOCATION</span>
         <div class="perm-name">ACCESS_COARSE_LOCATION</div>
-        <div class="perm-why">Fallback approximate location, used when precise GPS is unavailable or to improve initial location fix speed.</div>
+        <div class="perm-why">Fallback when precise GPS is unavailable or slow to acquire.</div>
       </div>
       <div class="perm-item">
         <span class="perm-badge">STORAGE</span>
         <div class="perm-name">READ_MEDIA_IMAGES / READ_EXTERNAL_STORAGE</div>
-        <div class="perm-why">Allows you to pick photos from your device gallery when attaching images to a community post. Only images you explicitly select are accessed and uploaded.</div>
+        <div class="perm-why">Lets you pick photos from your gallery to attach to posts. Only images you explicitly select are uploaded.</div>
       </div>
       <div class="perm-item">
         <span class="perm-badge">NETWORK</span>
-        <div class="perm-name">INTERNET</div>
-        <div class="perm-why">Required for all app functionality: API calls to Supabase, loading map tiles from OpenStreetMap, and routing calculations from OSRM.</div>
-      </div>
-      <div class="perm-item">
-        <span class="perm-badge">NETWORK</span>
-        <div class="perm-name">ACCESS_NETWORK_STATE</div>
-        <div class="perm-why">Checks whether your device has an active internet connection so the app can show appropriate offline or error states.</div>
+        <div class="perm-name">INTERNET &amp; ACCESS_NETWORK_STATE</div>
+        <div class="perm-why">Required for API calls, map tiles, and routing. Network state is checked to show offline/error states.</div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 8 -->
-  <section class="policy-section" id="s8">
-    <div class="section-label">
-      <span class="waypoint">8</span>
-      <h2>Children&#x2019;s Privacy</h2>
-    </div>
-    <p>StreetWise is not directed at children under the age of 13 (or the applicable minimum age in your jurisdiction). We do not knowingly collect personal data from minors.</p>
-    <p>If you are a parent or guardian and believe your child has provided personal information to us without your consent, please contact us immediately at <a href="mailto:maazmansoorb301@gmail.com"><span >maazmansoorb301@gmail.com</span></a> and we will take prompt steps to delete that information.</p>
-  </section>
-
-  <!-- SECTION 9 -->
-  <section class="policy-section" id="s9">
-    <div class="section-label">
-      <span class="waypoint">9</span>
-      <h2>Data Security</h2>
-    </div>
-    <p>We take appropriate technical and organizational measures to protect your personal data against unauthorized access, alteration, disclosure, or destruction.</p>
-    <ul class="rights-list">
-      <li>All data is stored on Supabase, which enforces encryption at rest and in transit (TLS) on AWS infrastructure</li>
-      <li>Authentication is handled by Supabase Auth using industry-standard hashed credentials &mdash; we never store plain-text passwords</li>
-      <li>User IDs are UUIDs that are never exposed publicly; community posts display only your chosen display name</li>
-      <li>Images are stored in Supabase Storage with access controlled to authorized users only</li>
-      <li>No third-party analytics or crash-reporting SDKs are bundled in the app, minimizing your data&#x2019;s exposure surface</li>
-    </ul>
-    <p>While we strive to protect your personal data, no method of internet transmission or electronic storage is 100% secure. If you believe your account has been compromised, please contact us immediately.</p>
-  </section>
-
-  <!-- SECTION 10 -->
+  <!-- 10. CHILDREN -->
   <section class="policy-section" id="s10">
-    <div class="section-label">
-      <span class="waypoint">10</span>
-      <h2>Changes to This Policy</h2>
-    </div>
-    <p>We may update this Privacy Policy from time to time to reflect changes in the app, our practices, or applicable law. When we make material changes, we will notify you by updating the effective date at the top of this page and, where appropriate, through an in-app notification.</p>
-    <p>Your continued use of StreetWise after any update constitutes your acceptance of the revised policy. We encourage you to review this page periodically.</p>
+    <div class="section-label"><span class="waypoint">10</span><h2>Children's Privacy</h2></div>
+    <p>StreetWise is not intended for users under 13. We do not knowingly collect data from minors. If we discover a minor's account, we will delete it promptly. If you believe your child has signed up, contact us at <a href="mailto:maazmansoorb301@gmail.com">maazmansoorb301@gmail.com</a>.</p>
   </section>
 
-  <!-- SECTION 11 -->
+  <!-- 11. SECURITY -->
   <section class="policy-section" id="s11">
-    <div class="section-label">
-      <span class="waypoint">11</span>
-      <h2>Contact Us</h2>
-    </div>
-    <p>If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please reach out to us:</p>
+    <div class="section-label"><span class="waypoint">11</span><h2>Data Security</h2></div>
+    <p>We take appropriate measures to protect your data against unauthorized access or disclosure.</p>
+    <ul class="check-list">
+      <li>Encryption at rest and in transit (TLS) via Supabase/AWS</li>
+      <li>Industry-standard hashed credentials — passwords are never stored in plain text</li>
+      <li>User IDs are private UUIDs; posts only show your chosen display name</li>
+      <li>No third-party analytics or crash-reporting SDKs bundled in the app</li>
+    </ul>
+    <p>No system is 100% secure. Keep your credentials confidential. If you suspect a breach, contact us immediately.</p>
+  </section>
 
-    <div class="data-card" style="max-width:420px; margin-top:16px;">
-      <div class="data-card-icon icon-amber">&#9993;</div>
-      <h3>Data Controller</h3>
-      <ul>
-        <li><span >Apkaagent</span></li>
-        <li>Email: <a href="mailto:maazmansoorb301@gmail.com"><span >maazmansoorb301@gmail.com</span></a></li>
-        <li>Country: <span >Pakistan</span></li>
-      </ul>
-    </div>
+  <!-- 12. UPDATES -->
+  <section class="policy-section" id="s12">
+    <div class="section-label"><span class="waypoint">12</span><h2>Policy Updates</h2></div>
+    <p>We may update this policy to reflect changes in the app or applicable law. For material changes, we will notify you via in-app notification or email before they take effect. Continued use of StreetWise constitutes acceptance of the revised policy.</p>
+  </section>
 
-    <p style="margin-top:16px;">We aim to respond to all privacy-related requests within <strong>30 days</strong> of receipt.</p>
+  <!-- 13. CONTACT -->
+  <section class="policy-section" id="s13">
+    <div class="section-label"><span class="waypoint">13</span><h2>Contact Us</h2></div>
+    <p>For any privacy questions or data requests, reach out to our privacy office. We respond within 30 days.</p>
+    <div class="contact-card">
+      <div class="cc-icon">&#9993;</div>
+      <div>
+        <h3>StreetWise — Privacy Office</h3>
+        <ul>
+          <li>Company: Apkaagent</li>
+          <li>Email: <a href="mailto:maazmansoorb301@gmail.com">maazmansoorb301@gmail.com</a></li>
+          <li>Country: Pakistan</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
 </main>
 
-<!-- FOOTER -->
 <footer class="site-footer">
   <p><strong style="color:#E2E8F0;">StreetWise</strong> &mdash; Privacy Policy</p>
-  <p>Effective: 10/06/2026 &nbsp;&middot;&nbsp; Questions? <a href="mailto:maazmansoorb301@gmail.com"><span >maazmansoorb301@gmail.com</span></a></p>
-  
+  <p>Effective: June 10, 2026 &nbsp;&middot;&nbsp; <a href="mailto:maazmansoorb301@gmail.com">maazmansoorb301@gmail.com</a></p>
 </footer>
 
 </body>
